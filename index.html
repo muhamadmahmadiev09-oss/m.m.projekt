@@ -1,0 +1,391 @@
+ <!DOCTYPE html>
+<html lang="tg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>M.M.projekt | Frontend Developer — Сайтҳои замонавӣ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: #0a0c15;
+            color: #eef2ff;
+            line-height: 1.5;
+        }
+
+        /* animated gradient background */
+        .bg-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 30%, #0f172a, #030712);
+            z-index: -2;
+        }
+
+        .bg-glow::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 80% 70%, rgba(251, 191, 36, 0.08), transparent 60%);
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* modern card with glassmorphism dark theme */
+        .glass-card {
+            background: rgba(18, 25, 45, 0.65);
+            backdrop-filter: blur(12px);
+            border-radius: 2.5rem;
+            border: 1px solid rgba(251, 191, 36, 0.2);
+            overflow: hidden;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.5);
+            transition: all 0.25s ease;
+        }
+
+        /* header with minimal but bold style */
+        .header-modern {
+            padding: 2.5rem 2rem 1.8rem;
+            border-bottom: 1px dashed rgba(251, 191, 36, 0.3);
+        }
+
+        .badge {
+            display: inline-block;
+            background: #fbbf24;
+            color: #0a0c15;
+            font-weight: 700;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 1rem;
+        }
+
+        .header-modern h1 {
+            font-size: 3.6rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #ffffff, #fbbf24, #eab308);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .header-modern p {
+            font-size: 1.2rem;
+            color: #cbd5e6;
+            max-width: 80%;
+        }
+
+        .stack-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin: 1.5rem 0 0;
+        }
+
+        .tech-bubble {
+            background: #1e293b;
+            border-radius: 60px;
+            padding: 0.4rem 1.2rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 1px solid #334155;
+            transition: 0.2s;
+        }
+
+        .tech-bubble i {
+            margin-right: 8px;
+            color: #fbbf24;
+        }
+
+        /* main content grid with asymmetry */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 1.8rem;
+            padding: 2rem;
+        }
+
+        @media (max-width: 880px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+                padding: 1.5rem;
+            }
+            .header-modern p {
+                max-width: 100%;
+            }
+            .header-modern h1 {
+                font-size: 2.4rem;
+            }
+        }
+/* service cards style */
+        .service-category {
+            background: rgba(0, 0, 0, 0.35);
+            border-radius: 1.6rem;
+            padding: 1.2rem 1.5rem;
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .service-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-left: 4px solid #fbbf24;
+            padding-left: 12px;
+        }
+
+        .service-tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .service-tag {
+            background: #0f172a;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            border: 1px solid #2d3a5e;
+        }
+
+        .service-tag i {
+            margin-right: 6px;
+            font-size: 0.8rem;
+            color: #fbbf24;
+        }
+
+        .service-tag:hover {
+            background: #fbbf24;
+            color: #0a0c15;
+            transform: translateY(-3px);
+            border-color: #fbbf24;
+        }
+
+        .feature-highlight {
+            background: linear-gradient(105deg, rgba(251,191,36,0.1) 0%, rgba(20,30,55,0.6) 100%);
+            border-radius: 1.5rem;
+            padding: 1.4rem;
+            margin: 1rem 0;
+        }
+
+        .feature-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .feature-item {
+            flex: 1 1 180px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #111827aa;
+            padding: 0.7rem 1rem;
+            border-radius: 2rem;
+            backdrop-filter: blur(4px);
+            font-weight: 500;
+        }
+
+        /* contact modern - neon style */
+        .contact-neon {
+            margin: 0 2rem 2rem 2rem;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 2rem;
+            padding: 1.5rem 2rem;
+            text-align: center;
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            backdrop-filter: blur(8px);
+        }
+
+        .contact-neon h3 {
+            font-size: 1.7rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.3rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn-contact {
+            background: #1e293b;
+            padding: 0.8rem 1.8rem;
+            border-radius: 60px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            transition: 0.2s;
+            border: 1px solid #334155;
+        }
+
+        .btn-contact i {
+            font-size: 1.3rem;
+        }
+
+        .btn-contact:hover {
+            background: #fbbf24;
+            color: #0a0c15;
+            transform: scale(1.03);
+            border-color: #fbbf24;
+            box-shadow: 0 0 12px rgba(251,191,36,0.5);
+        }
+
+        .footer-mini {
+            text-align: center;
+            font-size: 0.75rem;
+            padding: 1.5rem;
+            opacity: 0.7;
+        }
+
+        @media (max-width: 520px) {
+            .contact-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .btn-contact {
+                justify-content: center;
+            }
+            .service-tag-list {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="bg-glow"></div>
+ <div class="container">
+    <div class="glass-card">
+        <!-- header section -->
+        <div class="header-modern">
+            <div class="badge"><i class="fas fa-code"></i> доступно 24/7</div>
+            <h1>FRONTEND<br>DEVELOPER</h1>
+            <p>⚡ Салом! Ман Frontend Developer ҳастам ва сайтҳои замонавӣ, зебо ва босифат месозам.</p>
+            <div class="stack-row">
+                <div class="tech-bubble"><i class="fab fa-html5"></i> HTML5</div>
+                <div class="tech-bubble"><i class="fab fa-css3-alt"></i> CSS3</div>
+                <div class="tech-bubble"><i class="fab fa-js"></i> JS (ES6+)</div>
+                <div class="tech-bubble"><i class="fab fa-react"></i> React / Vue</div>
+                <div class="tech-bubble"><i class="fas fa-mobile-alt"></i> Responsive</div>
+            </div>
+        </div>
+
+        <!-- main double column area: services + why me -->
+        <div class="main-grid">
+            <!-- left side services more illustrative -->
+            <div>
+                <div class="service-category">
+                    <div class="service-title">
+                        <i class="fas fa-laptop-code"></i> Хизматҳои ман
+                    </div>
+                    <div class="service-tag-list">
+                        <div class="service-tag"><i class="fas fa-shopping-cart"></i> Интернет-магазин</div>
+                        <div class="service-tag"><i class="fas fa-plane"></i> Авиакасса сайт</div>
+                        <div class="service-tag"><i class="fas fa-chart-line"></i> Лендинг (Landing Page)</div>
+                        <div class="service-tag"><i class="fas fa-building"></i> Бизнес сайт</div>
+                        <div class="service-tag"><i class="fas fa-folder-open"></i> Portfolio website</div>
+                        <div class="service-tag"><i class="fas fa-chalkboard-user"></i> Admin panel</div>
+                        <div class="service-tag"><i class="fas fa-tablet-screen-button"></i> Responsive design <span style="font-size:0.7rem;">(телефон + компьютер)</span></div>
+                    </div>
+                </div>
+                <div class="feature-highlight">
+                    <i class="fas fa-bolt" style="color:#fbbf24; margin-right: 8px;"></i> 
+                    <strong style="font-size: 1.1rem;">Сатҳи баланди корбарӣ & UI/UX муосир</strong>
+                    <div class="feature-list">
+                        <div class="feature-item"><i class="fas fa-gem"></i> Аниматсияҳо</div>
+                        <div class="feature-item"><i class="fas fa-tachometer-alt"></i> Оптимизатсия</div>
+                        <div class="feature-item"><i class="fas fa-cloud-upload-alt"></i> Hosting / домен</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- right column: why me + extra info -->
+            <div>
+                <div class="service-category">
+                    <div class="service-title">
+                        <i class="fas fa-medal"></i> Чаро ман?
+                    </div>
+                    <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 1rem;">
+                        <span class="tech-bubble" style="background:#fbbf24; color:#0f172a;"><i class="fas fa-palette"></i> Дизайни зебо</span>
+                        <span class="tech-bubble" style="background:#1e293b;"><i class="fas fa-check-circle"></i> Кори босифат</span>
+                        <span class="tech-bubble" style="background:#1e293b;"><i class="fas fa-coins"></i> Нархи хуб</span>
+                        <span class="tech-bubble" style="background:#1e293b;"><i class="fas fa-hourglass-half"></i> Тайёркунии зуд</span>
+                        <span class="tech-bubble" style="background:#1e293b;"><i class="fas fa-life-ring"></i> Дастгирӣ баъди супоридани кор</span>
+ </div>
+                    <div style="margin-top: 0.8rem; background: #02061770; border-radius: 1.2rem; padding: 1rem;">
+                        <i class="fas fa-quote-right" style="float: right; opacity: 0.5;"></i>
+                        <p style="font-weight: 400;">⭐ Корҳои ман дар лоиҳаҳои воқеӣ: сабтҳои баланд, мӯҳлатҳои риояшуда, дастгирии пас аз фурӯш.</p>
+                        <p style="margin-top: 12px;"><i class="fas fa-shield-alt"></i> Кафолати пурраи сифат ва бехатарии код</p>
+                    </div>
+                </div>
+                <!-- extra trust badge -->
+                <div style="display: flex; justify-content: space-between; gap: 10px; margin-top: 0.5rem; flex-wrap: wrap;">
+                    <div style="background: #00000050; border-radius: 1rem; padding: 0.5rem 1rem; font-size: 0.8rem;"><i class="fas fa-smile"></i> 50+ лоиҳаи муваффақ</div>
+                    <div style="background: #00000050; border-radius: 1rem; padding: 0.5rem 1rem; font-size: 0.8rem;"><i class="fas fa-clock"></i> пасванди 24/7</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- contact section with modern colored buttons -->
+        <div class="contact-neon">
+            <h3><i class="fas fa-paper-plane"></i> Агар барои шумо ё шиносҳоятон сайт лозим бошад —</h3>
+            <p style="font-size: 1.2rem; margin-bottom: 0.5rem;"><strong>метавонед ба ман нависед</strong></p>
+            <div class="contact-buttons">
+                <a href="https://t.me/M_M_projekt" target="_blank" class="btn-contact"><i class="fab fa-telegram"></i> Telegram: M.M.projekt</a>
+                <a href="https://instagram.com/M.M.projekt" target="_blank" class="btn-contact"><i class="fab fa-instagram"></i> Instagram: M.M.projekt</a>
+                <a href="tel:+992917445530" class="btn-contact"><i class="fas fa-phone-alt"></i> +992 917445530</a>
+            </div>
+            <div style="margin-top: 1.3rem; font-size: 0.8rem; opacity: 0.8;">
+                <i class="fas fa-globe-asia"></i> Ҳама намуди веб-ҳалли муосир | Фриланс & студия
+            </div>
+        </div>
+
+        <div class="footer-mini">
+            <i class="far fa-copyright"></i> 2025 M.M.projekt — Сайтҳои зебо барои тиҷорати шумо
+        </div>
+    </div>
+</div>
+
+<script>
+    // dynamic glow + gradient effect on mousemove (lightweight)
+    document.addEventListener('mousemove', function(e) {
+        const glow = document.querySelector('.bg-glow');
+        if(glow) {
+            let x = (e.clientX / window.innerWidth) * 100;
+            let y = (e.clientY / window.innerHeight) * 100;
+            glow.style.background = radial-gradient(circle at ${x}% ${y}%, #1e293b, #030712);
+        }
+    });
+</script>
+</body>
+</html>
